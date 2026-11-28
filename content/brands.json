@@ -1,0 +1,104 @@
+[
+ {
+  "name": "IKEA",
+  "c": [
+   "#0058A3",
+   "#FFDB00"
+  ]
+ },
+ {
+  "name": "Coca-Cola",
+  "c": [
+   "#F40009",
+   "#FFFFFF"
+  ]
+ },
+ {
+  "name": "Starbucks",
+  "c": [
+   "#00704A",
+   "#FFFFFF",
+   "#1E3932"
+  ]
+ },
+ {
+  "name": "Cadbury",
+  "c": [
+   "#4B0082",
+   "#FFFFFF",
+   "#D4AF37"
+  ]
+ },
+ {
+  "name": "Tiffany & Co.",
+  "c": [
+   "#81D8D0",
+   "#FFFFFF"
+  ]
+ },
+ {
+  "name": "FedEx",
+  "c": [
+   "#4D148C",
+   "#FF6600"
+  ]
+ },
+ {
+  "name": "Spotify",
+  "c": [
+   "#1DB954",
+   "#191414"
+  ]
+ },
+ {
+  "name": "McDonald's",
+  "c": [
+   "#DA291C",
+   "#FFC72C"
+  ]
+ },
+ {
+  "name": "Swiggy",
+  "c": [
+   "#FC8019",
+   "#FFFFFF"
+  ]
+ },
+ {
+  "name": "Flipkart",
+  "c": [
+   "#2874F0",
+   "#FFE500"
+  ]
+ },
+ {
+  "name": "UPS",
+  "c": [
+   "#351C15",
+   "#FFB500"
+  ]
+ },
+ {
+  "name": "Netflix",
+  "c": [
+   "#E50914",
+   "#000000"
+  ]
+ },
+ {
+  "name": "Google",
+  "c": [
+   "#4285F4",
+   "#EA4335",
+   "#FBBC05",
+   "#34A853"
+  ]
+ },
+ {
+  "name": "Barbie",
+  "c": [
+   "#E0218A",
+   "#FFFFFF"
+  ]
+ }
+]

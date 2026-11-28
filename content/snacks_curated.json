@@ -1,0 +1,86 @@
+[
+ {
+  "link": "https://doi.org/10.1093/jcr/ucag027",
+  "tag": "Pricing",
+  "big": "Cash hurts more",
+  "head": "Paying in cash feels more painful than tapping a card, and people spend less.",
+  "body": "13 repeat studies with 32,371 people and 65 products, priced $1 to $400, all found the same thing."
+ },
+ {
+  "link": "https://doi.org/10.1177/00222437261457045",
+  "tag": "Reviews",
+  "big": "Bad first",
+  "head": "Read a bad review first, and the product feels worse when you actually use it.",
+  "body": "Five studies with real products. A good review read first did not make the experience better."
+ },
+ {
+  "link": "https://doi.org/10.1177/00222437261444259",
+  "tag": "Ads",
+  "big": "+0.7 days",
+  "head": "A little puffery works: one vague boast added 0.7 booked days a year on Airbnb.",
+  "body": "Exclamation marks added a full day. Guests barely punished hosts in ratings."
+ },
+ {
+  "link": "https://doi.org/10.1002/mar.70273",
+  "tag": "Brand",
+  "big": "Short = warm",
+  "head": "Shorter brand names feel warmer, and that lifts purchase intent.",
+  "body": "Four experiments plus data on 7,775 real brands. It was not about being easier to remember."
+ },
+ {
+  "link": "https://doi.org/10.1016/j.ijresmar.2026.09.003",
+  "tag": "Retail",
+  "big": "~50%, not 80%",
+  "head": "The top 20% of households make about half of category spending, not 80%.",
+  "body": "16 years of US spending data. The authors suggest a 10/40 rule is closer to reality."
+ },
+ {
+  "link": "https://doi.org/10.1016/j.jretconser.2026.105195",
+  "tag": "Retail",
+  "big": "Brighter = bigger",
+  "head": "Bright store lighting made shoppers fill bigger baskets.",
+  "body": "Tested in a virtual-reality supermarket and repeated online. Baskets were not less healthy."
+ },
+ {
+  "link": "https://doi.org/10.1016/j.jretai.2026.09.002",
+  "tag": "Ads",
+  "big": "Fewer photos",
+  "head": "Too many photos of an experience make people less likely to book it.",
+  "body": "Five studies, including a zoo field test. Mixing up the photos removed the effect."
+ },
+ {
+  "link": "https://doi.org/10.1016/j.jretai.2026.09.004",
+  "tag": "Retail",
+  "big": "£3.5 Mn",
+  "head": "At UK retailer DFS, one point of NPS was worth about £3.5 Mn in yearly sales.",
+  "body": "48 months of store data. The sales lift peaked about 10 months later, and spilled over to nearby stores."
+ },
+ {
+  "link": "https://doi.org/10.1287/mksc.2025.0392",
+  "tag": "Pricing",
+  "big": "+11.8 pts",
+  "head": "\"Most people tip\" beat \"please return the favour\" by 11.8 points.",
+  "body": "Field tests on 435,969 transactions. Asking this way did not reduce sales."
+ },
+ {
+  "link": "https://doi.org/10.1007/s11747-026-01178-w",
+  "tag": "Brand",
+  "big": "More colours, less luxe",
+  "head": "The more colours a brand uses in its visuals, the less premium it looks.",
+  "body": "313,071 Instagram posts from 735 apparel brands, plus an experiment with 901 people."
+ },
+ {
+  "link": "https://doi.org/10.1007/s11747-026-01189-7",
+  "tag": "Ads",
+  "big": "Green ≠ emotional",
+  "head": "Regular brands win with rational, evidence-backed green ads; green brands with emotional ones.",
+  "body": "A meta-analysis of 156 studies and 146,961 people."
+ },
+ {
+  "link": "https://doi.org/10.1177/00222437261510017",
+  "tag": "Ads",
+  "big": "+32% clicks",
+  "head": "A small AI trained on real A/B test results wrote email subject lines that beat the experts.",
+  "body": "Won 35 of 36 live campaigns across 283 Mn emails. Plain ChatGPT gave no gain."
+ }
+]

@@ -1,0 +1,79 @@
+[
+ {
+  "q": "In 16 years of US spending data, what share of category spending came from the top 20% of households?",
+  "a": 50,
+  "min": 0,
+  "max": 100,
+  "unit": "%",
+  "src": "Int. Journal of Research in Marketing (2026)",
+  "note": "Not the 80% the \"80/20 rule\" promises."
+ },
+ {
+  "q": "Changing a tip request to \"most people tip\" lifted tipping by how many percentage points?",
+  "a": 11.8,
+  "min": 0,
+  "max": 40,
+  "unit": " pts",
+  "step": 0.1,
+  "src": "Marketing Science (2026)",
+  "note": "Tested on 435,969 real transactions."
+ },
+ {
+  "q": "An AI trained on real A/B tests wrote email subject lines. How many more clicks did it get than the experts?",
+  "a": 32,
+  "min": 0,
+  "max": 100,
+  "unit": "%",
+  "src": "Journal of Marketing Research (2026)",
+  "note": "It won 35 of 36 live campaigns."
+ },
+ {
+  "q": "At UK retailer DFS, one point of Net Promoter Score was worth how much in yearly sales?",
+  "a": 3.5,
+  "min": 0,
+  "max": 20,
+  "unit": " £ Mn",
+  "step": 0.1,
+  "src": "Journal of Retailing (2026)",
+  "note": "The lift peaked about 10 months later."
+ },
+ {
+  "q": "On Airbnb, one vague boast in a listing added how many booked days a year?",
+  "a": 0.7,
+  "min": 0,
+  "max": 10,
+  "unit": " days",
+  "step": 0.1,
+  "src": "Journal of Marketing Research (2026)",
+  "note": "An exclamation mark added a full day."
+ },
+ {
+  "q": "How many people took part in the giant cash-vs-card replication study?",
+  "a": 32371,
+  "min": 0,
+  "max": 60000,
+  "unit": " people",
+  "step": 100,
+  "src": "Journal of Consumer Research (2026)",
+  "note": "13 repeat studies, all pointing the same way."
+ },
+ {
+  "q": "How many studies went into the meta-analysis on green marketing ads?",
+  "a": 156,
+  "min": 0,
+  "max": 400,
+  "unit": " studies",
+  "src": "J. of the Academy of Marketing Science (2026)",
+  "note": "Covering 146,961 people."
+ },
+ {
+  "q": "How many real brand names did researchers check to show short names feel warmer?",
+  "a": 7775,
+  "min": 0,
+  "max": 20000,
+  "unit": " brands",
+  "step": 25,
+  "src": "Psychology & Marketing (2026)",
+  "note": "Plus four experiments."
+ }
+]

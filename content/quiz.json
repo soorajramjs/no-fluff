@@ -1,0 +1,74 @@
+[
+ {
+  "q": "The average person now has a shorter attention span than a goldfish.",
+  "a": "fluff",
+  "fact": "No study measured an \"8-second attention span\". The stat traces back to a stats website.",
+  "src": "BBC More or Less (2017)"
+ },
+ {
+  "q": "Paying with cash makes people spend less than paying by card.",
+  "a": "fact",
+  "fact": "Confirmed across 13 repeat studies with 32,371 people.",
+  "src": "Journal of Consumer Research (2026)"
+ },
+ {
+  "q": "20% of your customers bring in 80% of your sales.",
+  "a": "fluff",
+  "fact": "Real spending data says the top 20% bring in about half.",
+  "src": "Int. Journal of Research in Marketing (2026)"
+ },
+ {
+  "q": "Reading a bad review first makes the product feel worse when you use it.",
+  "a": "fact",
+  "fact": "Five studies with real products found exactly that.",
+  "src": "Journal of Marketing Research (2026)"
+ },
+ {
+  "q": "Showing more photos of a holiday makes people more likely to book it.",
+  "a": "fluff",
+  "fact": "Too many photos lowered booking intent, unless the photos were varied.",
+  "src": "Journal of Retailing (2026)"
+ },
+ {
+  "q": "Vague boasts like \"amazing stay!\" slightly increase Airbnb bookings.",
+  "a": "fact",
+  "fact": "Each puffed claim added about 0.7 booked days a year.",
+  "src": "Journal of Marketing Research (2026)"
+ },
+ {
+  "q": "95% of purchase decisions happen in the subconscious mind.",
+  "a": "fluff",
+  "fact": "An estimate from one book (Zaltman, 2003), never measured.",
+  "src": "How Customers Think (2003)"
+ },
+ {
+  "q": "Shorter brand names feel warmer to people.",
+  "a": "fact",
+  "fact": "Four experiments and 7,775 real brands back this up.",
+  "src": "Psychology & Marketing (2026)"
+ },
+ {
+  "q": "TV advertising no longer makes money for brands.",
+  "a": "fluff",
+  "fact": "In a big UK study, TV drove the largest share of ad-driven profit.",
+  "src": "Ebiquity, Profit Ability (2018)"
+ },
+ {
+  "q": "Brighter store lighting leads to bigger shopping baskets.",
+  "a": "fact",
+  "fact": "Seen in a virtual-reality supermarket and repeated online.",
+  "src": "J. of Retailing & Consumer Services (2026)"
+ },
+ {
+  "q": "Buyers need to see an ad exactly 7 times before they buy.",
+  "a": "fluff",
+  "fact": "Old marketing folklore. No study backs a magic number.",
+  "src": "No primary source"
+ },
+ {
+  "q": "Using lots of colours makes a fashion brand look less premium.",
+  "a": "fact",
+  "fact": "Seen across 313,071 Instagram posts from 735 brands.",
+  "src": "J. of the Academy of Marketing Science (2026)"
+ }
+]
