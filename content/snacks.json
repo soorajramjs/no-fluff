@@ -108,6 +108,18 @@
   "auto": true
  },
  {
+  "tag": "Ads",
+  "big": "No average CTR gap",
+  "head": "No average CTR gap; AI images that don't look like AI win.",
+  "body": "4,633 AI vs human sibling ads on Taboola, 369 Mn+ impressions",
+  "src": "Marketing Science",
+  "date": "Oct 2026",
+  "published": "2026-10-19",
+  "link": "https://doi.org/10.1287/mksc.2025.0547",
+  "title": "AI in Disguise—Quasi-Experimental Analysis of a Large-Scale Deployment of AI-Generated Ads",
+  "auto": true
+ },
+ {
   "tag": "Pricing",
   "big": "+90.4%",
   "head": "+90.4% focal spend, category expands; multihomers shift share only while subscribed.",
@@ -141,6 +153,18 @@
   "published": "2026-10-14",
   "link": "https://doi.org/10.1287/mksc.2025.0150",
   "title": "Music Marketing with Generative AI",
+  "auto": true
+ },
+ {
+  "tag": "Brand",
+  "big": "An 'irony penalty' lowers perceived",
+  "head": "An 'irony penalty' lowers perceived healthiness of virtue products; attribute info reduces it.",
+  "body": "experiments on ironic names across virtue vs vice products",
+  "src": "Psychology & Marketing",
+  "date": "Oct 2026",
+  "published": "2026-10-13",
+  "link": "https://doi.org/10.1002/mar.70284",
+  "title": "Liquid Death, Moral Debt: Ironic Naming and the Effect on Healthiness Perception",
   "auto": true
  },
  {
@@ -309,6 +333,18 @@
   "published": "2026-09-11",
   "link": "https://doi.org/10.1002/mar.70267",
   "title": "When AI Remembers: Investigating the Dual Role of Long-Term Memory in Chatbots",
+  "auto": true
+ },
+ {
+  "tag": "AI",
+  "big": "Recovers true effects",
+  "head": "Recovers true effects; incidental first products shape later preferences.",
+  "body": "GenAI embeddings let 1,000 people test ~50,000 real product descriptions",
+  "src": "Journal of Marketing Research",
+  "date": "Sep 2026",
+  "published": "2026-09-06",
+  "link": "https://doi.org/10.1177/00222437261484068",
+  "title": "Behavioral Research Through Interpretable, Dimensionality-Reduced Generative AI Embeddings (BRIDGE): A Method to Incorporate Many Real-World Stimuli in Consumer Experiments",
   "auto": true
  },
  {
