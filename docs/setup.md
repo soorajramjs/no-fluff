@@ -31,7 +31,7 @@ Checked claims are cached in the visitor's browser, so repeat checks cost nothin
 Hand-written headlines in `content/snacks_curated.json` (matched by paper link) win over automatic ones.
 
 - Run by hand: `npm run sync` (needs Python).
-- Point it at your own tracker file with the `DIGEST_TRACKER` environment variable.
+- Point it at your own tracker file: set the `DIGEST_TRACKER` environment variable, or put the file's full path on the first line of `scripts/tracker_path.txt` (git-ignored, so your path stays on your machine).
 - `python scripts/sync_digest.py --commit` also commits `content/snacks.json` if the folder is a git repo.
 - Automatic: Windows Task Scheduler task **"No Fluff weekly digest sync"**, Fridays 16:00 (runs on next start-up if the laptop was off). It runs `scripts/weekly_sync.cmd`. Log: `logs/sync.log`.
 - The task also commits the new `content/snacks.json`. Push it with GitHub Desktop and Vercel redeploys.

@@ -10,3 +10,4 @@ data/
 prototype/
 logs/
 __pycache__/
+scripts/tracker_path.txt

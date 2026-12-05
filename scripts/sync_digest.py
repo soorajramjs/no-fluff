@@ -10,7 +10,11 @@ Run:   python scripts/sync_digest.py            (or: npm run sync)
 import json, re, sys, os, subprocess, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TRACKER = os.environ.get('DIGEST_TRACKER', r'D:\OneDrive - CavinKare Private Limited\Readings till date\Digest Tracker\Digest Tracker.xlsx')
+# Where Digest Tracker.xlsx lives: the DIGEST_TRACKER environment variable, or the first line of
+# scripts/tracker_path.txt (git-ignored, so your local path never reaches GitHub).
+_path_file = os.path.join(ROOT, 'scripts', 'tracker_path.txt')
+TRACKER = os.environ.get('DIGEST_TRACKER') or (
+    open(_path_file, encoding='utf-8').readline().strip() if os.path.exists(_path_file) else '')
 OUT = os.path.join(ROOT, 'content', 'snacks.json')
 CURATED = os.path.join(ROOT, 'content', 'snacks_curated.json')
 
@@ -77,6 +81,8 @@ def first_sentence(t, n=32):
 
 def main():
     import openpyxl
+    if not TRACKER or not os.path.exists(TRACKER):
+        sys.exit('Digest Tracker.xlsx not found. Set DIGEST_TRACKER or put its full path in scripts/tracker_path.txt.')
     wb = openpyxl.load_workbook(TRACKER, read_only=True, data_only=True)
     rows = list(wb['Research Papers'].iter_rows(values_only=True))
     head = [str(h or '').strip() for h in rows[0]]
