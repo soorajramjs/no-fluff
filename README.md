@@ -1,23 +1,76 @@
-# No Fluff
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+    <img src="docs/assets/banner-light.svg" alt="No Fluff: what's really in this post?" width="100%">
+  </picture>
+</p>
 
-*By Sooraj Ram*
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f7a4a?style=flat-square" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/Next.js-16-111111?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/API%20keys-none-1f7a4a?style=flat-square" alt="API keys: none">
+  <img src="https://img.shields.io/badge/research-OpenAlex-e4362b?style=flat-square" alt="Research from OpenAlex">
+</p>
 
-Paste a LinkedIn post or article link. No Fluff reads the "nutrition label" of the post, checks each claim against real research, and tells you what the post says versus what the evidence says.
+<p align="center">
+  <b>Paste a LinkedIn post. See what's really in it.</b><br>
+  It reads the post's nutrition label, checks each claim against real research, and grades the fluff A to E.
+</p>
 
-Three aisles:
-- **Check a post** (`/`): Polygraph, A–E fluff grade, the Fluff Facts label, "What the post says / The truth", Fluff → Fact, and a claim-by-claim evidence check with cited papers.
+<p align="center">
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#what-you-get">What you get</a> ·
+  <a href="#run-your-own">Run your own</a> ·
+  <a href="docs/setup.md">Setup guide</a>
+</p>
+
+<br>
+
+## What is this
+
+Paste a LinkedIn post or an article link. No Fluff reads the "nutrition label" of the post.
+
+It spots the fluff: hype, "studies show" with no study, numbers with no source, one person's story used as proof.
+
+Then it checks each claim against published research, and shows you what the post says next to what the evidence says. Every verdict cites its papers.
+
+There are three aisles:
+
+- **Check a post** (`/`): the grade, the label, and a claim-by-claim evidence check.
 - **Fact Snacks** (`/snacks`): bite-sized findings from new research, synced weekly from The Daily Reader.
-- **Play** (`/play`): Fact or Fluff, Colour Code and Guess the Number, new rounds every day.
+- **Play** (`/play`): Fact or Fluff, Colour Code and Guess the Number, with new rounds every day.
 
-## Run it
+## Why open source
 
-```
-npm install
-npm run dev        # http://localhost:3000
-npm run build      # must pass before pushing
-```
+A tool that judges other people's claims should show its own working.
 
-## No API keys, nothing to run out
+Every rule, weight and threshold sits in `lib/`, and the How it works page (`/how`) spells out the maths. You can check how a grade was reached, and disagree with it.
+
+Fork it, tune the word lists, and point it at whatever posts annoy you most.
+
+## Caveats
+
+- **OpenAlex has limits.** Searches are keyless and come from each visitor's browser, at about 100 a day per network. It only covers English-language works that have an abstract.
+- **It reads abstracts, not papers.** A finding stated only in the body of a paper will be missed.
+- **Six papers is a sample.** Each claim is checked against the 6 closest papers, not a full review of the field.
+- **A research match isn't proof.** "Not proven" means "not found in the closest research", not "false". A supporting paper doesn't make a post right either.
+- **The rules can misjudge.** The fluff signals come from hand-built word lists. They will miss new phrasings, and can flag a careful sentence that happens to sound like hype.
+- **The model is small.** The claim reader is a small, general-purpose model. It can misread hedged or technical language, which is why every verdict shows its papers. Confidence is capped at 92%.
+- **Some links won't open.** Pages behind a login can't be read. Paste the text instead.
+- **The first check is slow.** The claim reader is about 90 MB. It downloads once, then it's cached.
+
+## How it works
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.svg">
+    <img src="docs/assets/how-it-works-light.svg" alt="A post goes into the browser, which spots fluff, finds papers on OpenAlex, reads them with a small open model, and returns a grade and verdicts" width="100%">
+  </picture>
+</p>
+
+Almost everything runs in your browser. The only server step is opening a link you paste. No post text is stored.
+
+No API keys, nothing to run out:
 
 | Part | How | Limit |
 |---|---|---|
@@ -28,18 +81,56 @@ npm run build      # must pass before pushing
 
 Checked claims are cached in the visitor's browser, so repeat checks cost nothing.
 
-## Fact Snacks: weekly digest sync
+## What you get
 
-`scripts/sync_digest.py` reads the **Research Papers** sheet of the Digest Tracker (read-only) and writes every consumer / marketing paper to `content/snacks.json`.
-Hand-written headlines in `content/snacks_curated.json` (matched by paper link) win over automatic ones.
+| | |
+|---|---|
+| **Polygraph** | A live trace of the post, sentence by sentence, with the fluff score and grade |
+| **A–E fluff grade** | From A (sourced) to E (pure fluff), scored 0 to 100 |
+| **Fluff Facts label** | A nutrition label for the post: saturated hype, artificial numbers, "studies show", added anecdotes, research protein |
+| **What the post says / The truth** | The post's main claim next to what the research found |
+| **Fluff → Fact** | For claims that aren't backed, the most relevant finding on the topic, with its paper |
+| **Claim-by-claim evidence** | Up to four claims, each with a verdict, a confidence, and the papers behind it |
+| **Fact Snacks** | Short findings from recently published, peer-reviewed papers, refreshed weekly |
+| **Play** | Three daily games and a streak |
+| **How it works page** | The full method: signals, search, stance, weights and the scoring formula |
+| **Five colours** | Mint, lilac, pink, tomato or navy, remembered on your device |
 
-- Run by hand: `npm run sync`
-- Automatic: Windows Task Scheduler task **"No Fluff weekly digest sync"**, Fridays 16:00 (runs on next start-up if the laptop was off). Log: `logs/sync.log`.
-- Once this folder is a git repo, the task also commits the new `content/snacks.json`. Push it with GitHub Desktop and Vercel redeploys.
+## Run your own
 
-## Deploy
+You need Node. No keys, no accounts, no environment variables.
 
-1. GitHub Desktop: File → Add local repository → `D:\Musings\no-fluff` → Publish (`.gitignore` keeps `node_modules`, `.next`, `prototype/`, `logs/` off GitHub).
-2. Vercel: Add New → Project → import the repo. No environment variables needed.
+```bash
+git clone https://github.com/soorajramplum-netizen/no-fluff.git
+cd no-fluff
+npm install && npm run dev
+```
 
-`prototype/` holds the HTML prototypes the design came from (not deployed).
+The [setup guide](docs/setup.md) covers building, the weekly Fact Snacks sync, and deploying to Vercel.
+
+## Files that matter
+
+| File | What it holds |
+|---|---|
+| [`lib/engine.ts`](lib/engine.ts) | Fluff signals and claim picking. The word lists you'd tune |
+| [`lib/evidence.ts`](lib/evidence.ts) | OpenAlex search, the claim reader, and verdicts |
+| [`lib/score.ts`](lib/score.ts) | The fluff score and A–E grades |
+| [`app/api/fetch/route.ts`](app/api/fetch/route.ts) | The link reader, the app's only server code |
+| [`components/HowItWorks.tsx`](components/HowItWorks.tsx) | The method page. Its numbers mirror `lib/` |
+| `content/` | Fact Snacks, curated headlines, and the game rounds |
+| [`scripts/sync_digest.py`](scripts/sync_digest.py) | The weekly Fact Snacks sync |
+
+## Third-party
+
+| Part | License |
+|---|---|
+| Research data from [OpenAlex](https://openalex.org) | CC0 |
+| [Transformers.js](https://github.com/huggingface/transformers.js) (loaded from jsDelivr) | Apache 2.0 |
+| `Xenova/nli-deberta-v3-xsmall` model (from Hugging Face) | Apache 2.0 |
+| Libre Franklin and Shrikhand fonts (via `next/font/google`) | SIL Open Font License 1.1 |
+
+Colour Code uses brand names and their colours for a guessing game. Those names belong to their owners.
+
+## License
+
+MIT. Use it, fork it, build your own.

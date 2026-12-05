@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+<defs>
+<pattern id="stripes" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect x="22" width="22" height="44" fill="#ffffff" fill-opacity="0.04"/></pattern>
+</defs>
+<rect width="1200" height="320" fill="#1d2b4a"/>
+<rect width="1200" height="320" fill="url(#stripes)"/>
+<g font-family="'Libre Franklin','Helvetica Neue',Helvetica,Arial,sans-serif">
+<g transform="rotate(-4 60 100)" font-family="Shrikhand,Georgia,serif" font-size="80">
+<text x="64" y="104" fill="#111111">No Fluff</text>
+<text x="60" y="100" fill="#e4362b" stroke="#111111" stroke-width="1.5">No Fluff</text>
+</g>
+<text x="66" y="140" font-size="13" font-weight="800" letter-spacing="2" fill="#c9d3ea">BY SOORAJ RAM</text>
+<text x="60" y="194" font-size="46" font-weight="900" letter-spacing="-1" fill="#fffdf7">WHAT'S REALLY IN</text>
+<text x="60" y="240" font-size="46" font-weight="900" letter-spacing="-1" fill="#e4362b">THIS POST?</text>
+<rect x="63" y="257" width="150" height="44" rx="8" fill="#111111"/><rect x="60" y="254" width="150" height="44" rx="8" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+<text x="72" y="270" font-size="9" font-weight="600" letter-spacing="1.5" fill="#555555">AISLE 1</text><text x="72" y="289" font-size="14" font-weight="800" letter-spacing="0.6" fill="#111111">CHECK A POST</text>
+<rect x="227" y="257" width="144" height="44" rx="8" fill="#111111"/><rect x="224" y="254" width="144" height="44" rx="8" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+<text x="236" y="270" font-size="9" font-weight="600" letter-spacing="1.5" fill="#555555">AISLE 2</text><text x="236" y="289" font-size="14" font-weight="800" letter-spacing="0.6" fill="#111111">FACT SNACKS</text>
+<rect x="385" y="257" width="80" height="44" rx="8" fill="#111111"/><rect x="382" y="254" width="80" height="44" rx="8" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+<text x="394" y="270" font-size="9" font-weight="600" letter-spacing="1.5" fill="#555555">AISLE 3</text><text x="394" y="289" font-size="14" font-weight="800" letter-spacing="0.6" fill="#111111">PLAY</text>
+<rect x="826" y="30" width="320" height="272" fill="#000000" fill-opacity="0.4"/>
+<rect x="816" y="20" width="320" height="272" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text x="830" y="60" font-size="38" font-weight="900" letter-spacing="-0.8" fill="#111111">Fluff Facts</text>
+<rect x="830" y="68" width="292" height="1" fill="#111111"/>
+<text x="830" y="86" font-size="13" fill="#111111">Serving size: 1 post</text>
+<rect x="830" y="94" width="292" height="10" fill="#111111"/>
+<text x="830" y="120" font-size="12" font-weight="800" fill="#111111">Amount per serving</text>
+<text x="830" y="152" font-size="28" font-weight="900" fill="#111111">Fluff</text>
+<rect x="954" y="126" width="30" height="32" rx="5" fill="#1e8f4e"/><text x="969" y="149" text-anchor="middle" font-size="17" font-weight="900" fill="#ffffff">A</text>
+<rect x="988" y="126" width="30" height="32" rx="5" fill="#7ac143"/><text x="1003" y="149" text-anchor="middle" font-size="17" font-weight="900" fill="#ffffff">B</text>
+<rect x="1022" y="126" width="30" height="32" rx="5" fill="#f6c400"/><text x="1037" y="149" text-anchor="middle" font-size="17" font-weight="900" fill="#ffffff">C</text>
+<rect x="1056" y="126" width="30" height="32" rx="5" fill="#ef7d00"/><text x="1071" y="149" text-anchor="middle" font-size="17" font-weight="900" fill="#ffffff">D</text>
+<rect x="1090" y="126" width="30" height="32" rx="5" fill="#e4362b"/><text x="1105" y="149" text-anchor="middle" font-size="17" font-weight="900" fill="#ffffff">E</text>
+<rect x="830" y="166" width="292" height="5" fill="#111111"/>
+<text x="830" y="190" font-size="14" font-weight="900" fill="#111111">Saturated hype</text>
+<rect x="830" y="198" width="292" height="1" fill="#111111"/>
+<text x="830" y="216" font-size="14" font-weight="900" fill="#111111">Artificial numbers</text>
+<rect x="830" y="224" width="292" height="1" fill="#111111"/>
+<text x="830" y="242" font-size="14" font-weight="900" fill="#111111">&#8220;Studies show&#8221;</text>
+<text x="1122" y="242" text-anchor="end" font-size="12" fill="#555555">study not included</text>
+<rect x="830" y="250" width="292" height="5" fill="#111111"/>
+<text x="830" y="276" font-size="14" font-weight="900" fill="#111111">Facts per serving</text>
+<text x="1122" y="276" text-anchor="end" font-size="12" font-weight="800" fill="#1f7a4a">claims checked</text>
+</g>
+</svg>
