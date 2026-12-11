@@ -12,6 +12,30 @@
   "auto": true
  },
  {
+  "tag": "Reviews",
+  "big": "3",
+  "head": "Substantially better source-of-share and cannibalisation predictions across 3 applications.",
+  "body": "Added concept-appeal ratings to conjoint to model complex attributes.",
+  "src": "Journal of Marketing",
+  "date": "Dec 2026",
+  "published": "2026-12-03",
+  "link": "https://doi.org/10.1177/00222429261515645",
+  "title": "EXPRESS: Ratings-Informed Probit for Predicting Cannibalization",
+  "auto": true
+ },
+ {
+  "tag": "Pricing",
+  "big": "Visual promo cues mostly cut",
+  "head": "Visual promo cues mostly cut selection; price, ratings, reviews and position drive picks.",
+  "body": "6 AI models, 8 categories, 7 promo cues in a simulated store",
+  "src": "Journal of Interactive Marketing",
+  "date": "Dec 2026",
+  "published": "2026-12-03",
+  "link": "https://doi.org/10.1177/10949968261516477",
+  "title": "EXPRESS: Marketing to Machines: How AI Agents Respond to Promotional Cues",
+  "auto": true
+ },
+ {
   "tag": "Pricing",
   "big": "3",
   "head": "None shaded bids enough; implied valuations stayed high for 3+ months.",
@@ -21,6 +45,18 @@
   "published": "2026-11-16",
   "link": "https://doi.org/10.1177/00222437261511019",
   "title": "Slim Shading in Ad Auctions: Adjustment of Bidding Strategies to First-Price Rules",
+  "auto": true
+ },
+ {
+  "tag": "Pricing",
+  "big": "Biological age beats chronological age",
+  "head": "Biological age beats chronological age at predicting activities and discretionary spend (tech, social, entertainment), not routine buying.",
+  "body": "added epigenetic biological age to consumer research using US Health and Retirement Study data",
+  "src": "Journal of Marketing",
+  "date": "Nov 2026",
+  "published": "2026-11-11",
+  "link": "https://doi.org/10.1177/00222429261508777",
+  "title": "EXPRESS: Biological Age and its Value to Marketing Theory and Practice",
   "auto": true
  },
  {
@@ -309,6 +345,18 @@
   "published": "2026-09-25",
   "link": "https://doi.org/10.1080/00218499.2026.2709216",
   "title": "How Information-Use Transparency Affects the Effectiveness of Location Targeting: When Privacy Disclosures Help and When They Backfire",
+  "auto": true
+ },
+ {
+  "tag": "Ads",
+  "big": "AI label lowered expected service",
+  "head": "AI label lowered expected service quality and purchase intent; perceived brand AI expertise partly offsets it.",
+  "body": "Two experiments on 'AI-generated' ad labels in services.",
+  "src": "Journal of Advertising",
+  "date": "Sep 2026",
+  "published": "2026-09-15",
+  "link": "https://doi.org/10.1080/00913367.2026.2720926",
+  "title": "AI Advertising-to-Service Inference: When AI Disclosure Triggers Inferences from Ad Production to Process Expectation",
   "auto": true
  },
  {
