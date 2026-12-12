@@ -27,7 +27,7 @@ Checked claims are cached in the visitor's browser, so repeat checks cost nothin
 
 ## Fact Snacks: weekly digest sync
 
-`scripts/sync_digest.py` reads the **Research Papers** sheet of the Digest Tracker (read-only) and writes every consumer / marketing paper to `content/snacks.json`.
+`scripts/sync_digest.py` reads the **Research Papers** sheet of The Daily Reader's tracker workbook (read-only) and writes every consumer / marketing paper to `content/snacks.json`.
 Hand-written headlines in `content/snacks_curated.json` (matched by paper link) win over automatic ones.
 
 - Run by hand: `npm run sync` (needs Python).
