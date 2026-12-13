@@ -181,6 +181,7 @@
   .ev-quote .k{display:block;font-weight:900;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
   .ev-quote cite{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:6px}
   .ev-named{font-size:14px;background:#eef6f0;border:1.5px dashed var(--good);border-radius:8px;padding:8px 10px}
+  .ev-reader{font-size:12.5px;opacity:.7;margin-top:6px}
   .ev details{border-top:1.5px dashed #bbb;padding-top:10px}
   .ev summary{cursor:pointer;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
   .papers{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}

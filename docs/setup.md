@@ -2,7 +2,7 @@
 
 Everything you need to run No Fluff on your own machine, keep Fact Snacks fresh, and put it on Vercel.
 
-No Fluff needs no API keys and no environment variables.
+No Fluff runs with no API keys. One optional add-on, the AI reader, needs two environment variables (see below).
 
 ## Run it
 
@@ -14,7 +14,7 @@ npm run dev        # http://localhost:3000
 npm run build      # must pass before pushing
 ```
 
-## No API keys, nothing to run out
+## What runs where
 
 | Part | How | Limit |
 |---|---|---|
@@ -22,8 +22,19 @@ npm run build      # must pass before pushing
 | Research search | OpenAlex meaning-based search, called from each visitor's browser (keyless) | about 100 searches a day per visitor's network |
 | Claim reader | Open model `Xenova/nli-deberta-v3-xsmall` via Transformers.js, runs in the browser (about 90 MB, downloaded once, then cached) | none |
 | Link reader | The app's own `/api/fetch` route (a Vercel function) | Vercel free tier |
+| AI reader (optional) | The app's `/api/ai` route, through the Inference Switchboard's `json` lane | the app's daily cap on the switchboard |
 
 Checked claims are cached in the visitor's browser, so repeat checks cost nothing.
+
+## Optional: the AI reader
+
+With it on, an AI model picks the claims, writes a research-style search for each, and reads the six abstracts. Without it, the rules and the small in-browser model do that job. Nothing else changes: papers still come only from OpenAlex, and the grade maths is the same.
+
+1. In the switchboard folder: `npm run new-app-key -- no-fluff 300` (300 calls a day; one check uses about 5), then `npm run sync-keys`.
+2. Copy `.env.example` to `.env.local` and fill in `SWITCHBOARD_URL` and `SWITCHBOARD_KEY`. On Vercel, add the same two under Project > Settings > Environment Variables and redeploy.
+3. Check a post. Each verdict card says "Read by an AI model" or "Read by the small in-browser model".
+
+Guards: quotes the AI gives must appear in the abstract or its reading is dropped; temperature is 0; identical requests reuse the switchboard's answer for 7 days; each visitor gets at most 40 AI requests per 10 minutes. If the switchboard is busy (503), the app waits a minute and uses the small model meanwhile.
 
 ## Fact Snacks: weekly digest sync
 

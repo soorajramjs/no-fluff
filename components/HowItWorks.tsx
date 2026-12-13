@@ -49,6 +49,7 @@ export default function HowItWorks() {
             + 1·[appeal to research] + 1·[attributed source]
             − 6·[question, or < 4 content words] − 4·[anecdote] − 3·[plan or opinion: "I'd", "let's"]`}</F>
         <p>Before retrieval each claim is normalised: framing (&ldquo;Unpopular opinion:&rdquo;, &ldquo;Studies show that&rdquo;) and attributions (&ldquo;X&apos;s analysis found that…&rdquo;) are removed, and a trailing contrast (&ldquo;…, not by loyalty&rdquo;) is split off, so the model tests the core assertion. Posts with no qualifying claim and no sources are labelled <i>opinion</i> and are not graded.</p>
+        <p><b>With the AI reader on</b> (see step 4), an AI model picks up to four claims instead, restates each as one testable sentence, and writes a search phrase in the language research papers use (LinkedIn wording rarely matches paper wording). The rules above remain the fallback.</p>
 
         <h2><span>3</span>Evidence retrieval</h2>
         <p>Each claim is sent to <a href="https://openalex.org" target="_blank" rel="noopener noreferrer">OpenAlex</a>, an open catalogue of 300M+ scholarly works, using its semantic search. OpenAlex embeds every work&apos;s title, abstract and venue with <i>Qwen3-Embedding-0.6B</i> into a 1,024-dimensional vector and returns the works nearest in meaning to the query, so a claim about &ldquo;goldfish attention spans&rdquo; also finds papers on &ldquo;sustained attention&rdquo;.</p>
@@ -65,6 +66,7 @@ supports     if  max P(entail) ≥ 0.65  and exceeds P(contra) by ≥ 0.20   (se
 contradicts  if  max P(contra) ≥ 0.80  and exceeds P(entail) by ≥ 0.50   (sentence shares ≥ 3 content words)
 related      otherwise`}</F>
         <p>The overlap gates stop the model from taking a stance on sentences that are only loosely on-topic. Contradiction is held to a stricter bar because NLI models over-predict it on unrelated text.</p>
+        <p><b>AI reader (optional, used first when set up).</b> If the site is connected to an Inference Switchboard (one endpoint in front of several free AI providers), a larger AI model reads the claim and all six abstracts at once, at temperature 0, and returns a stance, a strength (0–1) and the sentence that shows it. Two guards keep it honest: the quoted sentence must appear in that abstract or the reading is discarded, and a strength below 0.35 counts as <i>related</i>. Its reading is mapped onto the same scale (supports → P(entail) = 0.65 + 0.3·strength; contradicts → P(contra) = 0.80 + 0.15·strength), so steps 5–7 are unchanged. The AI never adds papers or facts: evidence comes only from OpenAlex. If the switchboard is busy or not set up, the in-browser NLI model above takes over, and each verdict says which reader judged it.</p>
 
         <h2><span>5</span>Evidence weighting</h2>
         <p>Papers do not count equally. Each paper&apos;s weight combines retrieval rank, citation impact and venue:</p>
@@ -103,13 +105,13 @@ score   = 100 · (fluff + 2) / (fluff + backing + 4 + 0.6 · plain sentences)`}<
         <ul>
           <li>The model reads abstracts, not full papers. A finding stated only in the body will be missed.</li>
           <li>Six papers per claim is a sample, not a systematic review. &ldquo;Not proven&rdquo; means &ldquo;not found in the closest research&rdquo;, not &ldquo;false&rdquo;.</li>
-          <li>The NLI model is small and general-purpose; it can misread hedged or technical language. That is why every verdict shows its papers.</li>
+          <li>The NLI model is small and general-purpose; it can misread hedged or technical language. The AI reader handles nuance better but can still be wrong, and different free providers may answer. That is why every verdict shows its papers and says which reader judged it.</li>
           <li>English-language research only, and only works OpenAlex indexes with an abstract.</li>
           <li>Rule lexicons are hand-built and will miss new phrasings of old fluff.</li>
         </ul>
 
         <h2><span>10</span>Reproducibility and privacy</h2>
-        <p>All components are open: OpenAlex data (CC0), the DeBERTa NLI model, and Transformers.js. Retrieval and reading happen in your browser, and checked claims are cached on your device only. The only server step is fetching the text of a link you paste. Fact Snacks are written from recently published, peer-reviewed papers and refreshed weekly.</p>
+        <p>All components are open: OpenAlex data (CC0), the DeBERTa NLI model, and Transformers.js. Retrieval and reading happen in your browser, and checked claims are cached on your device only. Without the AI reader, the only server step is fetching the text of a link you paste. With it, the post&apos;s sentences and the abstracts are sent through the app&apos;s server to the switchboard&apos;s AI providers to be read; nothing is stored by the app. Fact Snacks are written from recently published, peer-reviewed papers and refreshed weekly.</p>
       </article>
     </section>
   );

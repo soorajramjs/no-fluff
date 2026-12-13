@@ -1,8 +1,10 @@
 /* Evidence engine.
    1. Pick the sentences that make a checkable claim.
    2. Ask OpenAlex's meaning-based search for the closest papers (keyless, from the visitor's browser).
-   3. A small open model (NLI, runs in the browser) reads each paper's summary and decides:
-      does it support the claim, contradict it, or neither?
+   3. Each paper's summary is read to decide: does it support the claim, contradict it, or neither?
+      First choice: an AI model through the Inference Switchboard (/api/ai), which also picks the claims
+      and phrases the search. If it's off or busy: a small open model (NLI) that runs in the browser.
+      The AI only reads; papers always come from OpenAlex, and its quotes must be in the abstract.
    4. Add it up into a verdict that cites its papers and the sentence behind it.
    Named, trusted researchers are an add-on, never the whole verdict. */
 import type { Analysis } from './engine';
@@ -11,7 +13,8 @@ const TJS = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/t
 const NLI_MODEL = 'Xenova/nli-deberta-v3-xsmall'; // labels: 0 contradiction, 1 entailment, 2 neutral
 const OA = 'https://api.openalex.org/works';
 
-export type Claim = { i: number; s: string; clean: string; hyp: string; query: string; sc: number };
+export type Claim = { i: number; s: string; clean: string; hyp: string; query: string; sc: number; ai?: boolean };
+export type Reader = 'ai' | 'small' | 'none';
 export type Paper = {
   rank: number; title: string; year: number; cites: number; venue: string; url: string; authors: string[];
   abstract?: string; e?: number; c?: number; quote?: string; qov?: number; stance?: 'supports' | 'contradicts' | 'related';
@@ -22,7 +25,7 @@ export type Fact = { sentence: string; title: string; venue: string; year: numbe
 export type Result = {
   claim: string; clean: string; papers: Paper[]; fact: Fact | null;
   verdict: { key: VerdictKey; conf: number; why: string; foundTheirPaper?: boolean; best: { title: string; quote: string; venue: string; year: number } | null };
-  named: { who: string; what: string }[]; at: number;
+  named: { who: string; what: string }[]; at: number; reader?: Reader;
 };
 
 const TRUSTED = [
@@ -75,6 +78,34 @@ export function pickClaims(analysis: Analysis, max = 4): Claim[] {
   return scored.sort((a, b) => b.sc - a.sc).slice(0, max).sort((a, b) => a.i - b.i);
 }
 const trustedIn = (s: string) => TRUSTED.filter(t => t.re.test(s));
+
+/* ---------- optional AI reader (server route -> Inference Switchboard) ---------- */
+let aiOff = false; // the route said "not configured": stop asking for this visit
+let aiBusyUntil = 0;
+async function askAI(body: object): Promise<any | null> {
+  if (aiOff || Date.now() < aiBusyUntil) return null;
+  try {
+    const res = await fetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
+    if (res.status === 501) { aiOff = true; return null; }
+    if (!res.ok) { if (res.status === 503 || res.status === 429) aiBusyUntil = Date.now() + 60_000; return null; }
+    return await res.json();
+  } catch { return null; }
+}
+/** AI picks the claims and phrases a research-style search. null = use the rule-based pickClaims. */
+export async function aiClaims(analysis: Analysis, max = 4): Promise<Claim[] | null> {
+  const d = await askAI({ task: 'claims', sentences: analysis.sentences.map(x => x.s) });
+  if (!d || !Array.isArray(d.claims)) return null;
+  const out: Claim[] = d.claims.slice(0, max).map((c: { i: number; claim: string; query: string }, k: number) => {
+    const s = analysis.sentences[c.i]?.s; if (!s) return null;
+    return { i: c.i, s, clean: cleanClaim(s), hyp: c.claim, query: c.query, sc: 10 - k, ai: true };
+  }).filter(Boolean);
+  return out.sort((a, b) => a.i - b.i);
+}
+type AIRead = { n: number; stance: 'supports' | 'contradicts' | 'related'; strength: number; quote: string };
+async function aiJudge(claim: string, papers: Paper[]): Promise<AIRead[] | null> {
+  const d = await askAI({ task: 'judge', claim, papers: papers.map(p => ({ title: p.title, abstract: p.abstract })) });
+  return d && Array.isArray(d.papers) && d.papers.length ? d.papers : null;
+}
 
 /* ---------- 2. find papers ---------- */
 function abstractOf(inv: Record<string, number[]> | null) {
@@ -172,19 +203,33 @@ function judge(papers: Paper[], named: typeof TRUSTED) {
 }
 
 /* ---------- public: check one claim ---------- */
-const cacheKey = (s: string) => 'bsf.ev4.' + s.toLowerCase().replace(/\W+/g, ' ').trim().slice(0, 160);
+const cacheKey = (s: string, r: Reader) => `bsf.ev5.${r}.` + s.toLowerCase().replace(/\W+/g, ' ').trim().slice(0, 160);
 export async function checkClaim(claim: Claim, onStatus?: (t: string) => void): Promise<Result> {
-  try { const c = localStorage.getItem(cacheKey(claim.clean)); if (c) return JSON.parse(c); } catch { /* private mode */ }
+  try { const c = localStorage.getItem(cacheKey(claim.clean, 'ai')) || (aiOff ? localStorage.getItem(cacheKey(claim.clean, 'small')) : null); if (c) return JSON.parse(c); } catch { /* private mode */ }
   const named = trustedIn(claim.s);
   onStatus?.('Searching 300M+ papers on OpenAlex…');
-  const papers = await search(claim.query || claim.clean);
-  let fact: Fact | null = null, noReader = false;
+  let papers = await search(claim.query || claim.clean);
+  if (!papers.length && claim.ai) papers = await search(claim.clean); // AI phrasing found nothing: try the post's own words
+  let fact: Fact | null = null, reader: Reader = 'none';
   if (papers.length) {
+    const hyp = claim.hyp || claim.clean;
+    const cw = new Set(words((claim.query || '') + ' ' + claim.clean));
+    onStatus?.(`Reading ${papers.length} research summaries…`);
+    const ai = await aiJudge(hyp, papers);
+    if (ai) {
+      reader = 'ai';
+      papers.forEach(p => { p.e = 0; p.c = 0; p.quote = ''; p.stance = 'related'; });
+      for (const r of ai) {
+        const p = papers[r.n]; if (!p) continue;
+        p.quote = r.quote;
+        // map the AI's reading onto the same scale the verdict maths uses; weak readings stay "related"
+        if (r.stance === 'supports' && r.strength >= 0.35) { p.stance = 'supports'; p.e = 0.65 + 0.3 * r.strength; }
+        if (r.stance === 'contradicts' && r.strength >= 0.35) { p.stance = 'contradicts'; p.c = 0.8 + 0.15 * r.strength; }
+      }
+    } else {
     let readerOK = true;
     try { await loadModel(onStatus); } catch (e) { readerOK = false; modelP = null; console.warn('reader failed', e); }
     onStatus?.(`Reading ${papers.length} research summaries…`);
-    const hyp = claim.hyp || claim.clean;
-    const cw = new Set(words(claim.query || claim.clean));
     const pairs: [string, string][] = [], owner: [number, { s: string; ov: number }][] = [];
     papers.forEach((p, pi) => {
       const sents = sentencesOf(p.abstract!);
@@ -195,7 +240,7 @@ export async function checkClaim(claim: Claim, onStatus?: (t: string) => void): 
     });
     let scores: { c: number; e: number; n: number }[] | null = null;
     if (readerOK) { try { scores = await nli(pairs); } catch (e) { console.warn('nli failed', e); } }
-    noReader = !scores;
+    reader = scores ? 'small' : 'none';
     if (!scores) scores = pairs.map(() => ({ c: 0, e: 0, n: 1 }));
     papers.forEach(p => { p.e = 0; p.c = 0; p.quote = ''; p.qov = 0; });
     scores.forEach((sc, k) => {
@@ -207,7 +252,10 @@ export async function checkClaim(claim: Claim, onStatus?: (t: string) => void): 
     });
     papers.forEach(p => {
       p.stance = p.e! >= 0.65 && p.e! > p.c! + 0.2 ? 'supports' : p.c! >= 0.8 && p.c! > p.e! + 0.5 ? 'contradicts' : 'related';
-      if (!p.quote) p.quote = p._sents?.[0]?.s || '';
+    });
+    }
+    papers.forEach(p => {
+      if (!p.quote) p.quote = p._sents?.[0]?.s || sentencesOf(p.abstract!)[0] || '';
       p.weak = p.cites < 10 && !TOP_VENUES.test(p.venue);
       // the paper's own finding on this topic, for "Fluff -> Fact"
       const fs = sentencesOf(p.abstract!).map(x => x.replace(/^(discussion|results?|conclusions?|findings?|purpose|background|implications?)\s*:\s*/i, ''))
@@ -224,12 +272,13 @@ export async function checkClaim(claim: Claim, onStatus?: (t: string) => void): 
     papers.sort((a, b) => order[a.stance!] - order[b.stance!] || a.rank - b.rank);
   }
   const v = judge(papers, named);
+  const noReader = reader === 'none';
   if (noReader && papers.length) { v.key = 'unproven'; v.why = 'We found these papers but could not load the reader to judge them. Read them below.'; }
   const out: Result = {
     claim: claim.s, clean: claim.clean, papers, fact,
     verdict: { key: v.key, conf: v.conf, why: v.why, foundTheirPaper: v.foundTheirPaper, best: v.best ? { title: v.best.title, quote: v.best.quote!, venue: v.best.venue, year: v.best.year } : null },
-    named: named.map(t => ({ who: t.who, what: t.what })), at: Date.now(),
+    named: named.map(t => ({ who: t.who, what: t.what })), at: Date.now(), reader,
   };
-  if (!noReader) { try { localStorage.setItem(cacheKey(claim.clean), JSON.stringify(out)); } catch { /* full */ } }
+  if (!noReader) { try { localStorage.setItem(cacheKey(claim.clean, reader), JSON.stringify(out)); } catch { /* full */ } }
   return out;
 }

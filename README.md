@@ -8,7 +8,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f7a4a?style=flat-square" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/Next.js-16-111111?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16">
-  <img src="https://img.shields.io/badge/API%20keys-none-1f7a4a?style=flat-square" alt="API keys: none">
+  <img src="https://img.shields.io/badge/API%20keys-optional-1f7a4a?style=flat-square" alt="API keys: optional">
   <img src="https://img.shields.io/badge/research-OpenAlex-e4362b?style=flat-square" alt="Research from OpenAlex">
 </p>
 
@@ -55,7 +55,8 @@ Fork it, tune the word lists, and point it at whatever posts annoy you most.
 - **Six papers is a sample.** Each claim is checked against the 6 closest papers, not a full review of the field.
 - **A research match isn't proof.** "Not proven" means "not found in the closest research", not "false". A supporting paper doesn't make a post right either.
 - **The rules can misjudge.** The fluff signals come from hand-built word lists. They will miss new phrasings, and can flag a careful sentence that happens to sound like hype.
-- **The model is small.** The claim reader is a small, general-purpose model. It can misread hedged or technical language, which is why every verdict shows its papers. Confidence is capped at 92%.
+- **The model is small, unless you add the AI reader.** Out of the box, the claim reader is a small, general-purpose model that can misread hedged or technical language. The optional AI reader is better at nuance but can still be wrong. Either way, every verdict shows its papers and says which reader judged it. Confidence is capped at 92%.
+- **The AI reader sends text out.** With it on, the post's sentences and the paper abstracts go through the app's server to the switchboard's AI providers. Without it, everything stays in the browser.
 - **Some links won't open.** Pages behind a login can't be read. Paste the text instead.
 - **The first check is slow.** The claim reader is about 90 MB. It downloads once, then it's cached.
 
@@ -68,9 +69,9 @@ Fork it, tune the word lists, and point it at whatever posts annoy you most.
   </picture>
 </p>
 
-Almost everything runs in your browser. The only server step is opening a link you paste. No post text is stored.
+Almost everything runs in your browser. The only server steps are opening a link you paste and, if you switch it on, the AI reader. No post text is stored.
 
-No API keys, nothing to run out:
+It works with no API keys. One optional add-on makes the reading sharper:
 
 | Part | How | Limit |
 |---|---|---|
@@ -78,6 +79,7 @@ No API keys, nothing to run out:
 | Research search | OpenAlex meaning-based search, called from each visitor's browser (keyless) | about 100 searches a day per visitor's network |
 | Claim reader | Open model `Xenova/nli-deberta-v3-xsmall` via Transformers.js, runs in the browser (about 90 MB, downloaded once, then cached) | none |
 | Link reader | The app's own `/api/fetch` route (a Vercel function) | Vercel free tier |
+| AI reader (optional) | The app's `/api/ai` route calls my Inference Switchboard on its `json` lane. It picks the claims, phrases a research-style search, and reads the abstracts. Quotes it can't show in the abstract are thrown out. Off or busy: the small model above takes over | the app's daily cap on the switchboard; repeat posts come from a 7-day cache |
 
 Checked claims are cached in the visitor's browser, so repeat checks cost nothing.
 

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { analyse, SAMPLES, SAMPLE_NAMES, type Analysis } from '@/lib/engine';
-import { pickClaims, checkClaim, VERDICTS, type Claim, type Result, type Paper } from '@/lib/evidence';
+import { pickClaims, aiClaims, checkClaim, VERDICTS, type Claim, type Result, type Paper } from '@/lib/evidence';
 import { summarize, postSays, theTruth, GRADES, FLUFFY, isResult, type EvMap } from '@/lib/score';
 import Polygraph from './Polygraph';
 
@@ -21,7 +21,10 @@ export default function CheckPage() {
 
   async function start(t: string, isExample = false, src?: Run['src']) {
     const id = ++runId.current;
-    const r = analyse(t), claims = pickClaims(r);
+    const r = analyse(t);
+    setPending(true); setStatus('Finding the claims worth checking…');
+    const claims = (await aiClaims(r)) ?? pickClaims(r); // AI reader if the switchboard is set up, else the rules
+    if (id !== runId.current) return;
     setRun({ id, r, claims, isExample, src }); setEv({}); setPending(claims.length > 0); setStatus('');
     for (const c of claims) {
       if (id !== runId.current) return;
@@ -228,6 +231,7 @@ function EvCard({ c, res }: { c: Claim; res?: Result | { error: string } }) {
         <div className="ev-why">{v.why}</div>
         {v.best && <blockquote className="ev-quote"><span className="k">{bad ? 'What the research actually says' : 'What the research says'}</span>“{v.best.quote}”<cite>{v.best.title} · {v.best.venue} {v.best.year}</cite></blockquote>}
         {res.named.length > 0 && <div className="ev-named"><b>Named source:</b> {res.named.map(n => `${n.who} (${n.what})`).join('; ')}. {v.foundTheirPaper ? 'We found their work among the papers.' : 'It adds weight, but we could not confirm this exact finding in their papers.'}</div>}
+        {res.reader && res.reader !== 'none' && <div className="ev-reader">{res.reader === 'ai' ? 'Read by an AI model (via the Inference Switchboard). Quotes are checked against each abstract.' : 'Read by the small in-browser model (the AI reader was off or busy).'}</div>}
         {res.papers.length > 0 && <details><summary>See the {res.papers.length} papers we read</summary><ul className="papers">{res.papers.map((p, i) => <PaperLi key={i} p={p} />)}</ul></details>}
       </div>
     </div>
