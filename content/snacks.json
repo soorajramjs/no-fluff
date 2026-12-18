@@ -12,6 +12,18 @@
   "auto": true
  },
  {
+  "tag": "AI",
+  "big": "In risky categories more autonomy",
+  "head": "In risky categories more autonomy lowers perceived risk only when users keep control; in safe ones autonomy raises perceived benefit.",
+  "body": "Interviews (25) plus three experiments (incl. 284 and 403 people) varying AI autonomy and user control.",
+  "src": "Psychology & Marketing",
+  "date": "21 Oct ",
+  "published": "21 Oct 202",
+  "link": "https://doi.org/10.1002/mar.70283",
+  "title": "Balancing Artificial Intelligence Autonomy and User Control: Threat-Contingent Appraisal Pathways to Consumer Responses",
+  "auto": true
+ },
+ {
   "tag": "Reviews",
   "big": "3",
   "head": "Substantially better source-of-share and cannibalisation predictions across 3 applications.",
@@ -145,6 +157,18 @@
  },
  {
   "tag": "Ads",
+  "big": "AI ads often win on",
+  "head": "AI ads often win on creativity/credibility/purchase intent, but lose with GenAI-experienced, educated, high-involvement consumers.",
+  "body": "6 experiments, 6,579 ratings in Japan, undisclosed AI vs human ads",
+  "src": "Journal of Advertising",
+  "date": "Oct 2026",
+  "published": "2026-10-20",
+  "link": "https://doi.org/10.1080/00913367.2026.2741824",
+  "title": "Implicit Algorithm Aversion: How Consumer Characteristics Shape Perceptions of Ads Designed by Undisclosed AI Versus Human Advertising Professionals",
+  "auto": true
+ },
+ {
+  "tag": "Ads",
   "big": "No average CTR gap",
   "head": "No average CTR gap; AI images that don't look like AI win.",
   "body": "4,633 AI vs human sibling ads on Taboola, 369 Mn+ impressions",
@@ -165,6 +189,18 @@
   "published": "2026-10-18",
   "link": "https://doi.org/10.1177/00222437261502330",
   "title": "Expanding Markets or Capturing Share? The Competitive Effects of Subscriptions on Spending in Restaurant Delivery",
+  "auto": true
+ },
+ {
+  "tag": "Ads",
+  "big": "Clutter raises attention to the",
+  "head": "Clutter raises attention to the ad space but cuts memory and recall of each ad.",
+  "body": "three eye-tracking experiments (N=99, 250, 575) plus a recall survey",
+  "src": "Journal of Marketing Research",
+  "date": "Oct 2026",
+  "published": "2026-10-15",
+  "link": "https://doi.org/10.1177/00222437261498868",
+  "title": "EXPRESS: The Role of Digital Ad Clutter in Ad Viewership and Memory",
   "auto": true
  },
  {
@@ -237,6 +273,30 @@
   "published": "2026-10-09",
   "link": "https://doi.org/10.1177/00222429261498190",
   "title": "The Collecting Mindset: Viewing Purchasing as Collecting Enhances Acquisition Experience and Product Desirability",
+  "auto": true
+ },
+ {
+  "tag": "Ads",
+  "big": "Low-PDB favour heritage",
+  "head": "Low-PDB favour heritage, high-PDB favour exclusivity, via recognition benefits and brand attachment.",
+  "body": "3 online + 1 field study, exclusivity vs heritage luxury signals by power distance belief",
+  "src": "Psychology & Marketing",
+  "date": "Oct 2026",
+  "published": "2026-10-08",
+  "link": "https://doi.org/10.1002/mar.70278",
+  "title": "Power Distance Beliefs and Luxury Brand Communication: Cross-Cultural Differences in the Effects of Exclusivity and Heritage",
+  "auto": true
+ },
+ {
+  "tag": "Pricing",
+  "big": "-1.2",
+  "head": "Elasticity -1.2 live vs -0.8 recorded; optimal recorded price ~22% higher, +2.3% revenue.",
+  "body": "Zhihu Live data, 2,299 paid livestream events, price elasticity before vs after",
+  "src": "Marketing Science",
+  "date": "Oct 2026",
+  "published": "2026-10-07",
+  "link": "https://doi.org/10.1287/mksc.2024.1281",
+  "title": "From Live to Recording: Consumer Demand and Response to Price Across the Livestreaming Lifecycle",
   "auto": true
  },
  {
