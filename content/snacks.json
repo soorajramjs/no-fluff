@@ -25,6 +25,30 @@
  },
  {
   "tag": "Reviews",
+  "big": "Nicknaming raises liking",
+  "head": "Nicknaming raises liking via perceived control; user-selected names work as well as user-created, company names weaker; weaker for 'Boss'-type names and conventional products.",
+  "body": "field survey, scraped reviews, 7 preregistered experiments on nicknaming autonomous products",
+  "src": "Journal of Consumer Research",
+  "date": "Dec 2026",
+  "published": "2026-12-23",
+  "link": "https://doi.org/10.1093/jcr/ucag045",
+  "title": "Nicknaming Strategies for Autonomous Products",
+  "auto": true
+ },
+ {
+  "tag": "Pricing",
+  "big": "+10%",
+  "head": "First two nearby rivals drive nearly all markup cuts; rivals differentiate assortments, softening price wars; +10% shops saves ~$7.6 Mn/yr.",
+  "body": "used Washington cannabis-licence lotteries as a natural experiment",
+  "src": "Marketing Science",
+  "date": "Dec 2026",
+  "published": "2026-12-17",
+  "link": "https://doi.org/10.1287/mksc.2024.0902",
+  "title": "Retailer Price Competition and Assortment Differentiation: Evidence from Entry Lotteries",
+  "auto": true
+ },
+ {
+  "tag": "Reviews",
   "big": "3",
   "head": "Substantially better source-of-share and cannibalisation predictions across 3 applications.",
   "body": "Added concept-appeal ratings to conjoint to model complex attributes.",
@@ -45,6 +69,18 @@
   "published": "2026-12-03",
   "link": "https://doi.org/10.1177/10949968261516477",
   "title": "EXPRESS: Marketing to Machines: How AI Agents Respond to Promotional Cues",
+  "auto": true
+ },
+ {
+  "tag": "Pricing",
+  "big": "Profit-maximising design separating consumer types",
+  "head": "Profit-maximising design separating consumer types and accounting for competition beats demand-based heuristics.",
+  "body": "Steam purchase/usage data + equilibrium targeted-pricing model across all info designs",
+  "src": "Marketing Science",
+  "date": "Nov 2026",
+  "published": "2026-11-24",
+  "link": "https://doi.org/10.1287/mksc.2023.0518",
+  "title": "Platform Information Design and Competitive Price Targeting",
   "auto": true
  },
  {
@@ -192,6 +228,18 @@
   "auto": true
  },
  {
+  "tag": "Brand",
+  "big": "Transparency",
+  "head": "Transparency and staff behaviour -> authenticity -> identification -> sales growth; no reliable direct authenticity-growth link.",
+  "body": "3-wave survey of 10,214 loyalty customers in 208 Chinese stores linked to 12-month sales growth",
+  "src": "Journal of Retailing and Consumer Services",
+  "date": "Oct 2026",
+  "published": "2026-10-16",
+  "link": "https://doi.org/10.1016/j.jretconser.2026.105161",
+  "title": "How retailers build authenticity over time: A longitudinal study of transparency, frontline brand enactment, customer-company identification, and sales growth",
+  "auto": true
+ },
+ {
   "tag": "Ads",
   "big": "Clutter raises attention to the",
   "head": "Clutter raises attention to the ad space but cuts memory and recall of each ad.",
@@ -297,6 +345,18 @@
   "published": "2026-10-07",
   "link": "https://doi.org/10.1287/mksc.2024.1281",
   "title": "From Live to Recording: Consumer Demand and Response to Price Across the Livestreaming Lifecycle",
+  "auto": true
+ },
+ {
+  "tag": "AI",
+  "big": "AI delegation raises well-being for",
+  "head": "AI delegation raises well-being for experiences (anticipation) but lowers it for material goods (lost autonomy).",
+  "body": "four experiments (N=1,427) on delegating choices to AI, experiences vs things",
+  "src": "Psychology & Marketing",
+  "date": "Oct 2026",
+  "published": "2026-10-05",
+  "link": "https://doi.org/10.1002/mar.70277",
+  "title": "The Algorithmic Well-Being Paradox: When AI Decision Delegation Helps and Hurts Consumer Well-Being",
   "auto": true
  },
  {
